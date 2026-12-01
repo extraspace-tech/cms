@@ -38,7 +38,7 @@ jobs:
       # The build runs npm and NuGet code, so it runs before the job holds any AWS access.
       - name: Build
         run: docker build -t es-api:build --build-arg VERSION="$TAG" .
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/es-ci-staging
           aws-region: ${{ env.AWS_REGION }}
