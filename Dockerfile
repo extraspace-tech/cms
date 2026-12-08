@@ -1,7 +1,7 @@
 # Base images are pinned by tag and multi-arch index digest; Dependabot raises both together.
 
 # 1. The admin UI. The build writes to ../src/ExtraSpace.Api/wwwroot/admin, so the stage keeps the repo layout.
-FROM node:24.18.0-bookworm-slim@sha256:6f7b03f7c2c8e2e784dcf9295400527b9b1270fd37b7e9a7285cf83b6951452d AS ui
+FROM node:24.23.0-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS ui
 WORKDIR /repo/admin-ui
 COPY admin-ui/package.json admin-ui/package-lock.json ./
 RUN npm ci
